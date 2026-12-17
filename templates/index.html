@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>DevTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>DevTrack</h1>
+        <p>Track your goals. Build your future.</p>
+
+        <a class="button" href="/add">+ Nouvelle tâche</a>
+
+        <h2>Mes tâches</h2>
+
+        {% for task in tasks %}
+        <div class="task">
+            <h3>{{ task.title }}</h3>
+            <p>{{ task.description }}</p>
+
+            <span>
+                {{ "Terminée" if task.completed else "En cours" }}
+            </span>
+
+            <a href="/complete/{{ task.id }}">Changer statut</a>
+            <a href="/delete/{{ task.id }}">Supprimer</a>
+        </div>
+        {% else %}
+        <p>Aucune tâche pour le moment.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
+
