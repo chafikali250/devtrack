@@ -1,4 +1,3 @@
-
 from flask import Flask, render_template, request, redirect, url_for
 from database.db import init_db, get_tasks, add_task, delete_task, update_task
 
@@ -35,5 +34,8 @@ def complete(task_id):
     return redirect(url_for("index"))
 
 if __name__ == "__main__":
-    app.run(debug=True)
-
+    app.run(
+        host="0.0.0.0",
+        port=5000,
+        debug=False
+    )
