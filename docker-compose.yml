@@ -1,17 +1,23 @@
 services:
   devtrack:
-    image: chali250/devtrack:${BUILD_NUMBER}
+    image: chali250/devtrack:${BUILD_NUMBER:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+
     container_name: devtrack-app
+
     ports:
       - "5000:5000"
+
     environment:
       - DB_NAME=/data/devtrack.db
       - FLASK_RUN_HOST=0.0.0.0
+
     volumes:
       - devtrack_data:/data
+
     restart: unless-stopped
 
 volumes:
   devtrack_data:
-    external: true
-    name: devtrack_devtrack_data

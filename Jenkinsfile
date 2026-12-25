@@ -67,7 +67,12 @@ pipeline {
             }
         }
     }
-
+        stage('Deploy') {
+            steps {
+                sh 'docker compose -p devtrack -f docker-compose.yml up -d --no-build'
+                sh 'curl -f --retry 5 --retry-delay 3 --retry-all-errors http://localhost:5000/'
+            }
+        }
     post {
         success {
             echo 'SUCCESS: Docker image pushed to Docker Hub!'
