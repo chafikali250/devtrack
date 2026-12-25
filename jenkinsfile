@@ -3,7 +3,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "YOUR_DOCKERHUB_USERNAME/devtrack"
+        DOCKER_IMAGE = "chali250/devtrack"
     }
 
     stages {
