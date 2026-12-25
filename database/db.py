@@ -1,7 +1,7 @@
 
 import sqlite3
 
-DB_NAME = "devtrack.db"
+DB_NAME = os.getenv("DB_NAME", "devtrack.db")
 
 def init_db():
     conn = sqlite3.connect(DB_NAME)
