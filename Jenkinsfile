@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -31,7 +30,7 @@ pipeline {
             steps {
                 sh '''
                     . venv/bin/activate
-                    pytest -v
+                    python -m pytest -v
                 '''
             }
         }
@@ -55,36 +54,32 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                        echo "$DOCKER_PASS" | docker login \
-                            -u "$DOCKER_USER" --password-stdin
-
+                        echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
                         docker push ${DOCKER_IMAGE}:${BUILD_NUMBER}
                         docker push ${DOCKER_IMAGE}:latest
-
                         docker logout
                     '''
                 }
             }
         }
-    }
+
         stage('Deploy') {
             steps {
                 sh 'docker compose -p devtrack -f docker-compose.yml up -d --no-build'
                 sh 'curl -f --retry 5 --retry-delay 3 --retry-all-errors http://localhost:5000/'
             }
         }
+    }
+
     post {
         success {
-            echo 'SUCCESS: Docker image pushed to Docker Hub!'
+            echo 'SUCCESS: application deployed!'
         }
-
         failure {
             echo 'ERROR: Jenkins pipeline failed!'
         }
-
         always {
             echo 'Pipeline execution completed.'
         }
     }
 }
-
